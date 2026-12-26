@@ -59,10 +59,10 @@ next-env.d.ts
 !/data/software-vectors.db
 
 # PocketBase
-# pb_data/ guarda la base y el storage: nunca se versiona.
-# pb_migrations/ SÍ se versiona: contiene las reglas de acceso (authz) y debe
-# poder revisarse y reproducirse en cualquier entorno.
-pb_data/
+# pb_data/ contiene los datos demo (usuarios ficticios, listas y su storage) y
+# SÍ se versiona en este repositorio público para que la demo funcione al clonar.
+# pb_migrations/ contiene las reglas de acceso (authz) y también se versiona.
+# El binario no se versiona por tamaño (31 MB): descargar PocketBase 0.39.5 aparte.
 pocketbase.exe
 
 # binario local del túnel (33 MB, se descarga aparte)
