@@ -1,0 +1,255 @@
+/* app/login/page.module.css */
+
+.root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  position: relative;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.backBtn {
+  left: 20px;
+  color: var(--rm-text-faint);
+  border: 2px solid var(--rm-border);
+}
+
+.backBtn:hover {
+  color: var(--rm-accent);
+  border-color: var(--rm-accent);
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 400px;
+  background: color-mix(in srgb, var(--rm-surface) 93.33%, transparent);
+  border: 1px solid var(--rm-border-2);
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 1);
+  backdrop-filter: blur(4px);
+}
+
+.logoWrap {
+  width: 25%;
+  margin: 0 auto 20px;
+}
+
+.logo {
+  filter: brightness(1) contrast(1.02) saturate(1) blur(0px) drop-shadow(0px 0px 2px #1a1c1f);
+  border-radius: 15px;
+}
+
+.toggle {
+  display: flex;
+  background: var(--background);
+  border-radius: 10px;
+  padding: 2px;
+  margin-bottom: 10px;
+}
+
+.toggleBtn {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: transparent;
+  color: color-mix(in srgb, #ffffff 43.92%, transparent);
+  font-weight: 400;
+}
+
+.toggleBtnActive {
+  background: var(--rm-accent);
+  color: var(--background);
+  font-weight: 700;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.label {
+  font-size: 0.75rem;
+  color: #636a88;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Doble clase: conserva la prioridad que tenía el estilo inline sobre input:hover/focus global. */
+.input.input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--background);
+  border: 1px solid var(--rm-border-2);
+  border-radius: 8px;
+  color: var(--rm-text-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: var(--rm-accent);
+}
+
+.captchaWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.errorMsg {
+  color: #ff4d4f;
+  font-size: 0.8rem;
+  text-align: center;
+  background: color-mix(in srgb, #ff4d4f 8.24%, transparent);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, #ff4d4f 18.82%, transparent);
+  margin: 0;
+}
+
+.successMsg {
+  color: var(--rm-watched);
+  font-size: 0.8rem;
+  text-align: center;
+  background: color-mix(in srgb, var(--rm-watched) 8.24%, transparent);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin: 0;
+}
+
+.submitBtn {
+  margin-top: 4px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--rm-accent);
+  color: var(--background);
+  box-shadow: none;
+  transform: none;
+}
+
+.submitBtn:disabled {
+  background: var(--rm-border-2);
+  color: var(--rm-text-faint);
+  cursor: not-allowed;
+}
+
+.submitBtn:not(:disabled):hover {
+  background: #ffe9c4;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--rm-accent) 26.67%, transparent);
+  transform: translateY(-1px);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: var(--rm-border-2);
+}
+
+.dividerPlus {
+  font-size: 0.65rem;
+  color: var(--rm-border);
+  letter-spacing: 0.1em;
+}
+
+.subBtn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: not-allowed;
+  transition: all 0.2s ease;
+  background: transparent;
+  border: 1.5px solid var(--rm-border-2);
+  color: var(--rm-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.subBtn:hover {
+  border-color: color-mix(in srgb, var(--rm-accent) 31.37%, transparent);
+  color: color-mix(in srgb, var(--rm-accent) 50.2%, transparent);
+}
+
+.tierIcons {
+  display: flex;
+  gap: 6px;
+}
+
+.tierFree {
+  color: color-mix(in srgb, #ffffff 50.2%, transparent);
+  background: color-mix(in srgb, #636a88 50.2%, transparent);
+  font-size: 0.6rem;
+  padding: 2px 3px;
+  border: 1.5px solid color-mix(in srgb, #636a88 56.47%, transparent);
+  border-radius: 0px;
+}
+
+.tierArrow {
+  color: #636a88;
+}
+
+.tierMid {
+  color: color-mix(in srgb, var(--rm-tier-mid) 56.47%, transparent);
+  font-size: 0.6rem;
+  padding: 2px 5px;
+  border: 1.5px solid color-mix(in srgb, var(--rm-tier-mid) 25.1%, transparent);
+  border-radius: 6px;
+}
+
+.tierPro {
+  color: color-mix(in srgb, var(--rm-tier-pro) 56.47%, transparent);
+  font-size: 0.6rem;
+  padding: 2px 5px;
+  border: 1.5px solid color-mix(in srgb, var(--rm-tier-pro) 25.1%, transparent);
+  border-radius: 6px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 0.65rem;
+  color: #636a88;
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+.loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+  color: #636a88;
+}

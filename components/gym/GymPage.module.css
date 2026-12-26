@@ -1,0 +1,51 @@
+/* components/gym/GymPage.module.css */
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 220px;
+  color: var(--rm-text-dim);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 8px;
+}
+
+.summary {
+  color: var(--rm-text-primary);
+  text-align: center;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 18px;
+}
+
+.clearBar {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.actionBtn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 2px solid var(--rm-border);
+  background: transparent;
+  color: var(--rm-text-dim);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+.actionBtn:hover {
+  border-color: var(--btn-color);
+  background: color-mix(in srgb, var(--btn-color) 9.41%, transparent);
+  color: var(--btn-color);
+}

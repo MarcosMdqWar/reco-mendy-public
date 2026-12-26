@@ -1,0 +1,372 @@
+/* components/HelpModal.module.css */
+
+.trigger {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--rm-text-faint);
+  border: 2px solid var(--rm-border);
+  background: var(--rm-overlay);
+  cursor: pointer;
+  z-index: 1000;
+  transition: all 0.2s ease;
+}
+
+.trigger:hover {
+  border-color: var(--help-accent);
+  color: var(--help-accent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--help-accent) 33.3%, transparent);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(1px);
+}
+
+.panel {
+  background: var(--rm-surface);
+  border: 1px solid color-mix(in srgb, var(--help-accent) 25.1%, transparent);
+  border-radius: 20px;
+  max-width: 620px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--help-accent) 50.2%, transparent);
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--help-accent);
+  letter-spacing: 0.05em;
+  -webkit-text-stroke: 0.5px #000;
+}
+
+.closeBtn {
+  background: none;
+  border: 1px solid var(--rm-border);
+  border-radius: 8px;
+  color: var(--rm-text-faint);
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+.closeBtn:hover {
+  color: var(--rm-danger);
+  border-color: var(--rm-danger);
+}
+
+.slideRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.arrowBtn {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  background: var(--background);
+  border: 2px solid var(--rm-border);
+  border-radius: 10px;
+  color: var(--rm-text-dim);
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.arrowBtn:hover {
+  border-color: var(--help-accent);
+  color: var(--help-accent);
+  background: color-mix(in srgb, #ffffff 6.27%, transparent);
+}
+
+.imageBox {
+  flex: 1;
+  height: 260px;
+  border-radius: 8px;
+  background: var(--rm-border-2);
+  border: 1px solid color-mix(in srgb, var(--help-accent) 18.82%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  object-fit: scale-down;
+}
+
+/* ── Diagrama de arquitectura (beam) ── */
+.beamBox {
+  flex: 1;
+  min-width: 0;
+  max-height: 414px;
+  overflow-y: auto;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--rm-border-2);
+  border: 1px solid color-mix(in srgb, var(--help-accent) 18.82%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Cuadro comparativo de planes (pricing) ── */
+.pricingBox {
+  flex: 1;
+  min-width: 0;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--rm-border-2);
+  border: 1px solid color-mix(in srgb, var(--help-accent) 18.82%, transparent);
+}
+
+.pricingGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  perspective: 500px;
+}
+
+.pricingCard {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  backface-visibility: hidden;
+  will-change: transform, scale;
+  border: 1.5px solid color-mix(in srgb, var(--plan-accent) 50%, transparent);
+  background: linear-gradient(to bottom, #0b0d14c1, transparent, var(--plan-accent) 175%);
+  z-index: 1;
+  align-self: auto;
+  transform: translateZ(0);
+  transform-style: preserve-3d;
+  filter: contrast(1.0);
+  transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  text-shadow: 1 1 0 #000000;
+}
+
+.pricingCard:first-child {
+  transform: rotateY(-6deg) scale(0.95) !important;
+}
+
+.pricingCard:last-child {
+  transform: rotateY(6deg) scale(0.95) !important;
+}
+
+.pricingCard:hover {
+  transform: rotateY(0deg) scale(1.02) !important;
+  filter: contrast(1.1) brightness(1.25) saturate(1.2);
+  background: linear-gradient(to bottom, #0b0d14, transparent, var(--plan-accent) 160%);
+  z-index: 4;
+}
+
+.pricingCardFeatured {
+  border: 1.9px solid;
+  padding: 4px 8px;
+  border-color: color-mix(in srgb, var(--plan-accent) 85%, transparent);
+  background: linear-gradient(to bottom, #0b0d14, transparent, var(--plan-accent) 145%);
+  box-shadow:
+    0 0px 12px 3px color-mix(in srgb, var(--plan-accent) 30%, transparent);
+  scale: 1.02 !important;
+  z-index: 3;
+  align-self: center;
+  transform: rotateY(0deg);
+}
+
+.pricingName {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--plan-accent);
+}
+
+.pricingPrice {
+  font-size: 1.4rem;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  color: var(--rm-text-secondary);
+}
+
+.pricingPeriod {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--rm-text-dim);
+}
+
+.pricingFeatures {
+  list-style: none;
+  margin-bottom: 1px;
+  margin-top: 1px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pricingFeature {
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--rm-text-primary);
+}
+
+.pricingCheck {
+  flex-shrink: 0;
+  font-size: small;
+  font-weight: 900;
+  color: var(--plan-accent);
+}
+
+@media (max-width: 570px) {
+  .pricingGrid {
+    grid-template-columns: 1fr;
+    overflow: visible;
+    scrollbar-width: thin;
+  }
+
+  .pricingBox {
+    border-radius: 4px;
+    width: 100%;
+    max-height: 125vh;
+    height: 87%;
+  }
+
+  .pricingCard:first-child {
+    transform: rotateX(6deg) scale(0.99) !important;
+  }
+
+  .pricingCard:last-child {
+    transform: rotateX(-6deg) scale(0.99) !important;
+  }
+
+  .pricingCard:hover {
+    transform: rotateX(0deg) scale(1.01) !important;
+    filter: contrast(1.1) brightness(1.25) saturate(1.2);
+    background: linear-gradient(to bottom, #0b0d14, transparent, var(--plan-accent) 160%);
+    z-index: 4;
+  }
+
+  .panel {
+    border-radius: 20px;
+    max-width: 620px;
+    width: 100%;
+    max-height: 125vh;
+    height: 87%;
+    padding: 12px;
+  }
+}
+
+.placeholder {
+  text-align: center;
+}
+
+.placeholderMark {
+  font-size: 3rem;
+  color: #3a3f55;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.placeholderLabel {
+  font-size: 0.75rem;
+  color: var(--rm-text-faint);
+  letter-spacing: 0.15em;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 10px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 100%;
+  border: 2px solid #000000;
+  background: var(--rm-border);
+  cursor: pointer;
+  transition: background 0.4s ease;
+}
+
+.dot.dotActive {
+  background: var(--help-accent);
+}
+
+.dot:not(.dotActive):hover {
+  background: color-mix(in srgb, var(--help-accent) 37.65%, transparent);
+}
+
+.textBox {
+  background: var(--background);
+  border: 1px solid color-mix(in srgb, var(--help-accent) 14.5%, transparent);
+  border-radius: 10px;
+  padding: 12px 14px;
+  min-height: 48px;
+}
+
+.text {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--rm-text-primary);
+  line-height: 1.6;
+  text-align: justify;
+  font-weight: 1000;
+}
+
+.subtext {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--rm-text-dim);
+  line-height: 1.4;
+  text-align: justify;
+  font-weight: 600;
+}

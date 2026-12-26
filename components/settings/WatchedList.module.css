@@ -1,0 +1,221 @@
+/* components/settings/WatchedList.module.css */
+
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--rm-border);
+  font-size: 0.85rem;
+}
+
+/* ── Controles de orden / estadísticas ── */
+.sortBar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sortBtn,
+.radarBtn {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #0b0d14;
+  color: var(--rm-text-faint);
+  font-weight: 400;
+  border: 1px solid var(--rm-border-2);
+}
+
+.sortBtn:hover:not(.sortActive),
+.radarBtn:hover:not(.loading) {
+  border-color: color-mix(in srgb, var(--rm-accent) 31.37%, transparent);
+  color: var(--rm-text-secondary);
+}
+
+.sortActive {
+  background: var(--rm-accent);
+  color: #0b0d14;
+  font-weight: 700;
+  border-color: var(--rm-accent);
+}
+
+.loading {
+  cursor: wait;
+  color: var(--rm-border);
+}
+
+/* ── Tarjeta del radar ── */
+.radarCard {
+  margin-bottom: 12px;
+  padding: 14px;
+  background: var(--rm-surface);
+  border-radius: 12px;
+  border: 1px solid var(--rm-border-2);
+}
+
+.radarTitle {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: var(--rm-accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+.toggleLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 8px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--rm-text-faint);
+  font-size: 0.7rem;
+  width: fit-content;
+}
+
+.toggleTrack {
+  width: 30px;
+  height: 16px;
+  border-radius: 10px;
+  position: relative;
+  background: var(--rm-border-2);
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.toggleTrackOn {
+  background: var(--rm-accent);
+}
+
+.toggleThumb {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0b0d14;
+  transition: left 0.2s;
+}
+
+.toggleThumbOn {
+  left: 15px;
+}
+
+/* ── Arquetipo ── */
+.archetype {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rm-border-2);
+}
+
+.archetypeLabel {
+  margin: 0 0 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--rm-text-faint);
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+.archetypeTitle {
+  margin: 0 0 4px;
+  font-weight: 700;
+  color: var(--rm-accent);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.archetypeDesc {
+  margin: 0;
+  color: var(--rm-text-primary);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+/* ── Ítems ── */
+.item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #161a27;
+  margin-bottom: 8px;
+  border: 2px solid var(--rm-border-2);
+}
+
+.itemHigh {
+  border-color: color-mix(in srgb, var(--rm-watched) 37.65%, transparent);
+}
+
+.itemMid {
+  border-color: color-mix(in srgb, var(--rm-accent) 37.65%, transparent);
+}
+
+.itemLow {
+  border-color: color-mix(in srgb, var(--rm-danger) 37.65%, transparent);
+}
+
+.poster {
+  width: 40px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.poster:hover {
+  transform: scale(1.1);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--rm-text-primary);
+  font-weight: 600;
+}
+
+.year {
+  color: var(--rm-text-faint);
+  font-weight: 400;
+  margin-left: 6px;
+  font-size: 0.8rem;
+}
+
+.ratingRow {
+  margin-top: 4px;
+}
+
+.actionBtn {
+  background: none;
+  border: 1px solid var(--rm-border);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--rm-text-faint);
+  padding: 3px 10px;
+  font-family: inherit;
+  font-size: 0.7rem;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.clearBtn:hover {
+  border-color: var(--rm-danger);
+  color: var(--rm-danger);
+}
+
+.unwatchBtn:hover {
+  border-color: var(--rm-accent);
+  color: var(--rm-accent);
+}

@@ -1,0 +1,21 @@
+/* app/videojuegos/page.module.css */
+
+/* ── Extra details (estudio, plataformas) ── */
+.extraDetails {
+  font-size: 0.8rem;
+  color: var(--rm-text-dim);
+  margin: 6px 0 10px 0;
+}
+
+.extraDetailsLabel {
+  color: #e0b7a0;
+}
+
+.extraDetailsValue {
+  color: var(--rm-text-secondary);
+  font-weight: 600;
+}
+
+.extraDetailsPlatforms {
+  color: var(--rm-text-dim);
+}

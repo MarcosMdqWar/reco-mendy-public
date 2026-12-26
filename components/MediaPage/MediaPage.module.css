@@ -1,0 +1,369 @@
+/* components/MediaPage/MediaPage.module.css */
+/* Custom properties inyectadas desde el componente:
+   --accent            → prop accentColor (borde/glow/fondos de acento de la página)
+   --title-highlight   → prop titleHighlightColor (palabra resaltada del título) */
+
+.root {
+  max-width: 100%;
+  word-break: break-word;
+  margin: 0 50px;
+  overflow-x: visible;
+}
+
+/* ── Botón flotante de wishlist ── */
+.wishlistBtn {
+  position: fixed;
+  top: 14px;
+  right: 20px;
+  z-index: 9998;
+  background: var(--rm-surface);
+  border: 1px solid var(--rm-border-2);
+  border-radius: 20px;
+  padding: 5px 12px;
+  color: var(--rm-text-faint);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Con items guardados: borde y texto en el color de acento */
+.wishlistBtnActive {
+  border-color: color-mix(in srgb, var(--accent) 37.65%, transparent);
+  color: var(--accent);
+}
+
+.wishlistBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Título de la página ── */
+.pageTitle {
+  color: var(--rm-text-primary);
+  text-align: center;
+  margin: 20px auto;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  font-size: 25px;
+}
+
+.titleHighlight {
+  color: var(--title-highlight);
+  -webkit-text-stroke: 0.4px #000000;
+  font-weight: 700;
+}
+
+/* ── Tabs de modo de búsqueda ── */
+.tabs {
+  display: flex;
+  background: var(--background);
+  border-radius: 20px;
+  padding: 3px;
+  margin: 0 auto 16px;
+  width: fit-content;
+}
+
+.tab {
+  padding: 6px 18px;
+  border: none;
+  border-radius: 17px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.05em;
+  background: transparent;
+  color: var(--rm-text-faint);
+  font-weight: 400;
+}
+
+.tab:hover {
+  background: #1a1e2c;
+  color: var(--rm-text-primary);
+}
+
+/* Declarado después de .tab:hover para que el tab activo gane en hover */
+.tabActive,
+.tabActive:hover {
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 700;
+}
+
+/* ── Modo: buscar ── */
+.searchRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.searchEnter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* antd aplica `.ant-input-search { width: 100% }` con un selector de dos clases
+   (hash de tema + clase), así que el ancho necesita !important para conservarse. */
+.searchInput {
+  width: min(300px, calc(100% - 24px)) !important;
+  align-content: center;
+  font-family: inherit;
+}
+
+.diceImg {
+  display: inline;
+  cursor: pointer;
+}
+
+/* ── Modo: por prompt ── */
+.promptRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto;
+}
+
+.promptField {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+
+.promptTextarea {
+  width: 100%;
+  max-width: 500px;
+  height: 120px;
+  max-height: 300px;
+  border-radius: 20px;
+  border: 2px solid var(--rm-border-2);
+  padding: 16px;
+  background: var(--background);
+  color: #ffffff;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+  text-align: left;
+  transition: all 0.5s ease;
+}
+
+.charCounter {
+  position: absolute;
+  bottom: 16px;
+  right: 20px;
+  font-size: 0.7rem;
+  color: var(--rm-text-faint);
+  pointer-events: none;
+}
+
+.charCounterLow {
+  color: #ff4d4f;
+}
+
+.promptBtn {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--background);
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 20px;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.promptBtnDisabled {
+  color: var(--rm-text-faint);
+  background: transparent;
+  border-color: var(--rm-border-2);
+  cursor: default;
+}
+
+.promptHint {
+  color: var(--rm-text-faint);
+  font-size: 0.75rem;
+  font-family: inherit;
+  text-align: center;
+  max-width: 420px;
+  margin: 0;
+}
+
+/* ── Error ── */
+.errorBox {
+  max-width: min(560px, 90%);
+  margin: 100px auto 10px auto;
+  text-align: center;
+  justify-content: center;
+  background-color: color-mix(in srgb, #000000 31.37%, transparent);
+  color: #ff4d4f;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 1rem;
+  box-shadow: 0 0px 10px rgba(255, 77, 79, 0.4);
+  display: flex;
+  align-items: center;
+}
+
+/* ── Loading del carousel ── */
+.loadingBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 0;
+  gap: 16px;
+}
+
+.loadingText {
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  filter: drop-shadow(0px 0px 1px #000000);
+}
+
+/* ── Spinner de recomendaciones ── */
+.spinnerIconOffset {
+  margin-top: 10px;
+}
+
+.spinnerText {
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 1.1rem;
+  margin-top: 10px;
+  letter-spacing: 0.05em;
+  filter: drop-shadow(0px 0px 1px #000000);
+}
+
+/* ── Recomendaciones ── */
+.recoContainer {
+  margin: -20px 0 0 0;
+  padding: 0px;
+  width: 100%;
+}
+
+.recoHeading {
+  color: var(--rm-text-primary);
+  margin: 10px 0;
+  letter-spacing: 0.05em;
+  line-height: 1.0;
+  font-size: 18px;
+  font-family: inherit;
+  padding: 20px 0 0 0;
+  text-align: center;
+  filter: drop-shadow(0px 0px 0.65px var(--accent));
+}
+
+.separator {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #ffffff;
+  margin: 2px;
+}
+
+/* ── Recomendación cruzada (PRO) ── */
+.crossSection {
+  margin: 15px 0 30px 0;
+  text-align: center;
+}
+
+.crossBtn {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  background: var(--rm-surface);
+  border: 2px solid color-mix(in srgb, #ffffff 31.37%, transparent);
+  border-radius: 20px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+.crossBtn:not(:disabled):hover {
+  border-color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.75);
+}
+
+.crossBtnLoading {
+  color: var(--rm-text-faint);
+  background: #000000;
+  border-color: var(--rm-border-2);
+  cursor: default;
+  box-shadow: none;
+}
+
+.crossBody {
+  margin-top: 26px;
+}
+
+.crossLabel {
+  color: var(--rm-text-primary);
+  margin: -10px 0 14px 0;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  font-family: inherit;
+}
+
+.crossPosterWrap {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.crossPoster {
+  border: 2px solid #ffffff;
+  width: 180px;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+}
+
+.crossTitle {
+  color: #ffffff;
+  margin: 4px 0 4px 0;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-size: 1.02rem;
+  font-family: inherit;
+  filter: drop-shadow(0 0 4px rgba(222, 222, 222, 0.4));
+}
+
+.crossReason {
+  color: var(--rm-text-faint);
+  margin: 0;
+  font-size: 0.8rem;
+  font-family: inherit;
+  letter-spacing: 0.03em;
+}
+
+/* ── Botón volver (comparte la clase global .btn-nav) ── */
+.backBtn {
+  left: 20px;
+  color: var(--rm-text-faint);
+  border: 2px solid var(--rm-border);
+  box-shadow: none;
+}
+
+.backBtn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 25.1%, transparent);
+}

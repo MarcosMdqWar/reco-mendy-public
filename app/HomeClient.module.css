@@ -1,0 +1,353 @@
+/* app/HomeClient.module.css */
+
+.root {
+  min-height: 0vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: var(--background);
+}
+
+.logo {
+  height: auto;
+  width: auto;
+  margin-top: -20px;
+  margin-bottom: 20px;
+  filter: brightness(1) contrast(1.02) saturate(1) blur(0px) drop-shadow(0px 0px 2px #1a1c1f);
+  border-radius: 15px;
+  display: block;
+}
+
+.subtitle {
+  font-size: clamp(0.875rem, 2.5vw, 1.25rem);
+  color: var(--rm-text-primary);
+  align-content: center;
+  margin: 10px auto 15px auto;
+  text-align: center;
+  letter-spacing: 0.1em;
+  line-height: 1;
+}
+
+.subtitleAccent {
+  color: var(--rm-accent);
+  font-weight: 700;
+}
+
+/* ── Grid de tarjetas ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(150px, 200px));
+  gap: 10px;
+  width: 100%;
+  max-width: 600px;
+  min-height: 30vh;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 2px solid var(--rm-border);
+  background-color: var(--rm-surface);
+  padding: 28px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: border-color 0.3s ease, box-shadow 0.5s ease, transform 0.5s ease;
+  background-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2));
+}
+
+.cardAvailable {
+  cursor: pointer;
+}
+
+.cardAvailable:hover {
+  border-color: var(--card-color);
+  box-shadow: 0 0 11px var(--card-color);
+  transform: translateY(-4px);
+  background-image: radial-gradient(circle at center,
+      color-mix(in srgb, var(--card-color) 20%, transparent),
+      #07080c);
+}
+
+.cardDisabled {
+  cursor: default;
+  opacity: 0.25;
+}
+
+/* Flash rojo al denegar acceso (mantiene prioridad sobre el hover) */
+.cardLocked,
+.cardLocked:hover {
+  border-color: var(--rm-danger);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--rm-danger) 37.65%, transparent);
+}
+
+.cardIcon {
+  width: 52px;
+  height: 52px;
+  color: var(--rm-text-faint);
+  transition: color 0.2s ease;
+}
+
+.cardAvailable:hover .cardIcon {
+  color: var(--card-color);
+}
+
+.cardTitle {
+  font-size: 1rem;
+  font-weight: normal;
+  letter-spacing: 0.2em;
+  color: var(--rm-text-dim);
+  transition: color 0.5s ease;
+}
+
+.cardAvailable:hover .cardTitle {
+  font-weight: bolder;
+  color: var(--card-color);
+}
+
+.cardDesc {
+  font-size: 0.65rem;
+  color: var(--rm-text-faint);
+  text-align: center;
+  letter-spacing: 0.05em;
+  transition: color 1.5s ease;
+}
+
+.cardAvailable:hover .cardDesc {
+  color: var(--rm-text-primary);
+}
+
+/* Badge de plan (MID+ / PRO+) — colores por minRole via custom properties */
+.cardBadge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 0.5rem;
+  font-weight: bolder;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--badge-bg);
+  color: var(--badge-color);
+  border: 1px solid var(--badge-border);
+  letter-spacing: 0.1em;
+}
+
+/* ── Cintas diagonales ── */
+.ribbon {
+  width: 200px;
+  text-align: center;
+  background-color: var(--rm-accent);
+  color: #000000;
+  font-size: 0.6rem;
+  font-weight: bolder;
+  letter-spacing: 0.05em;
+  padding: 6px 0;
+  transform: rotate(30deg);
+}
+
+.ribbonConstruction {
+  position: relative;
+  top: -105px;
+  right: -40px;
+}
+
+.ribbonPhase {
+  position: absolute;
+  top: 18px;
+  right: -50px;
+  font-weight: bolder;
+}
+
+/* ── Barra de auth (fija abajo) ── */
+.authBar {
+  position: fixed;
+  bottom: 20px;
+  left: auto;
+  right: auto;
+  top: auto;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.userPill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--rm-overlay);
+  border: 2px solid var(--rm-border-2);
+  border-radius: 30px;
+  padding: 2px 8px;
+}
+
+.settingsBtn {
+  padding: 2px 8px;
+  font-size: 1.2rem;
+  font-family: inherit;
+  font-weight: bolder;
+  background: none;
+  cursor: pointer;
+  color: #6f789c;
+  transition: all 0.2s ease;
+  text-shadow: 0 0 3px #000000;
+}
+
+.settingsBtn:hover {
+  color: var(--rm-accent);
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid color-mix(in srgb, var(--tier-main) 50.2%, transparent);
+  background: var(--rm-border-2);
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--tier-main);
+}
+
+.userName {
+  font-size: 0.9rem;
+  color: var(--rm-text-secondary);
+  font-weight: 500;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roleBadge {
+  font-size: 0.5rem;
+  font-weight: normal;
+  padding: 2px 7px;
+  border-radius: 20px;
+  color: var(--tier-main);
+  background: var(--tier-glow);
+  border: 1.5px solid color-mix(in srgb, var(--tier-main) 50.2%, transparent);
+  letter-spacing: 0.15em;
+}
+
+.logoutBtn {
+  padding: 1px 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: normal;
+  letter-spacing: 0.05em;
+  background-color: var(--rm-overlay);
+  color: var(--rm-text-faint);
+  border: 2px solid var(--rm-border);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logoutBtn:hover {
+  color: var(--rm-danger);
+  border-color: var(--rm-danger);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--rm-danger) 31.37%, transparent);
+}
+
+.loginBtn {
+  padding: 6px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  background-color: var(--rm-overlay);
+  color: var(--rm-text-faint);
+  border: 2px solid var(--rm-border);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.loginBtn:hover {
+  color: var(--rm-accent);
+  border-color: var(--rm-accent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--rm-accent) 33.3%, transparent);
+}
+
+.creditsBtn {
+  right: 20px;
+  color: var(--rm-text-faint);
+  border: 2px solid var(--rm-border);
+  z-index: 1000;
+}
+
+.creditsBtn:hover {
+  color: var(--rm-accent);
+  border-color: var(--rm-accent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--rm-accent) 33.3%, transparent);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────
+   Dos problemas en pantallas angostas:
+   1. `.grid` pide 3 columnas de minimo 150px (470px reales) y desborda.
+   2. Los tres elementos fijos comparten `bottom: 20px` y se superponen.
+   El padding de `.card` no se toca: las cintas diagonales dependen de el. */
+@media (max-width: 599px) {
+  .root {
+    padding: 24px 12px;
+    /* Hueco para que la fila fija no tape las ultimas tarjetas */
+    padding-bottom: 140px;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 420px;
+  }
+
+  .cardTitle {
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+  }
+
+  /* El authBar sube a su propia linea: abajo quedan libres
+     el "?" (left 20px) y CREDITOS (right 20px). */
+  .authBar {
+    bottom: 78px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 24px);
+  }
+
+  .userPill {
+    max-width: 100%;
+    gap: 6px;
+    padding: 2px 6px;
+  }
+
+  .userName {
+    max-width: 72px;
+  }
+}

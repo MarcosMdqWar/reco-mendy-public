@@ -1,0 +1,248 @@
+/* components/ArchitectureBeam.module.css */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+/*
+ * El diagrama usa un viewBox 380x320 y escala sus nodos con container queries
+ * (cqw = % del ancho del diagrama) para mantener las proporciones en desktop
+ * y en mobile.
+ */
+.diagram {
+  position: relative;
+  width: min(100%, 370px);
+  aspect-ratio: 380 / 320;
+  container-type: inline-size;
+}
+
+.beams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---------- Cajas de agrupación ---------- */
+
+.groupBox {
+  fill: #ffffff04;
+  stroke: #f7e3ba1c;
+  stroke-width: 1.5;
+}
+
+.boxLabel {
+  font-size: 8px;
+  font-weight: 700;
+  fill: #f7e3ba70;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Next.js: cliente / servidor ---------- */
+
+.hubBox {
+  fill: #ffffff05;
+  stroke: #f7e3ba3a;
+  stroke-width: 1.2;
+}
+
+.zoneFrontend {
+  fill: #60a5fa20;
+  stroke: #60a5fabb;
+  stroke-width: 2;
+}
+
+.zoneApiRoutes {
+  fill: #a78bfa20;
+  stroke: #a78bfabb;
+  stroke-width: 2;
+}
+
+.divider {
+  stroke: #f7e3ba33;
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+
+.zoneLabelFrontend {
+  font-size: 10px;
+  font-weight: 700;
+  fill: #60a5fa;
+  letter-spacing: 0.02em;
+}
+
+.zoneLabelApiRoutes {
+  font-size: 10px;
+  font-weight: 700;
+  fill: #a78bfa;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Beams ---------- */
+
+.spoke {
+  stroke: #f7e3ba25;
+}
+
+.pulse {
+  stroke: var(--beam-color, var(--help-accent));
+  stroke-dasharray: 16 200;
+  stroke-dashoffset: 16;
+  animation: beamFlow 6s linear infinite;
+  animation-delay: var(--beam-delay, 0s);
+}
+
+@keyframes beamFlow {
+  0% {
+    stroke-dashoffset: 16;
+  }
+  15%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* ---------- Nodos ---------- */
+
+.node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--node-color) 65%, transparent);
+  background: var(--rm-surface);
+  z-index: 1;
+}
+
+.nodeCore {
+  width: 8.95cqw;
+  height: 8.95cqw;
+}
+
+.nodeApi {
+  width: 8.4cqw;
+  height: 8.4cqw;
+}
+
+.nodeUi {
+  width: 11.58cqw;
+  height: 11.58cqw;
+  color: #8ecba0;
+  box-shadow: 0 0 4px color-mix(in srgb, #8ecba0 80%, transparent);
+}
+
+.nodeLogo {
+  width: 95%;
+  height: 95%;
+  object-fit: contain;
+}
+
+.nodeFallback {
+  font-weight: 800;
+  color: var(--node-color);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.nodeCore .nodeFallback {
+  font-size: 2.6cqw;
+}
+
+.nodeApi .nodeFallback {
+  font-size: 2cqw;
+}
+
+.uiIcon {
+  width: 70%;
+  height: 70%;
+}
+
+/* ---------- Chip Next.js ---------- */
+
+.hubChip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20.8cqw;
+  height: 6.6cqw;
+  border-radius: 1.1cqw;
+  border: 2px solid color-mix(in srgb, var(--help-accent) 25%, transparent);
+  background: var(--rm-surface);
+  box-shadow: 0 0 3px color-mix(in srgb, var(--help-accent) 50%, transparent);
+  z-index: 2;
+}
+
+/* next.svg es negro (#000): lo invertimos para que se vea sobre fondo oscuro. */
+.hubLogo {
+  width: 80%;
+  height: auto;
+  filter: invert(1);
+}
+
+/* ---------- Leyenda ---------- */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 350px;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--rm-text-faint);
+  font-weight: 600;
+}
+
+.legendDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 30%;
+  flex-shrink: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 570px) {
+  .legend {
+    gap: 2px 8px;
+  }
+
+  .legendItem {
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+    stroke-dasharray: none;
+    opacity: 0.4;
+  }
+}

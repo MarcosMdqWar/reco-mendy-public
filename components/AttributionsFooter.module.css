@@ -1,0 +1,41 @@
+/* components/AttributionsFooter.module.css */
+
+.root {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  text-align: center;
+  margin: 0;
+}
+
+.protected {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--rm-text-faint);
+  letter-spacing: 0.03em;
+  font-family: inherit;
+}
+
+.provider {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--rm-text-faint);
+  letter-spacing: 0.03em;
+  font-family: inherit;
+}
+
+.link {
+  color: #5aa8e0;
+  text-decoration: none;
+}
+
+.builtWith {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--rm-text-faint);
+  letter-spacing: 0.03em;
+  font-family: inherit;
+}

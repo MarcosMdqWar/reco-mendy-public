@@ -1,0 +1,45 @@
+/* components/TMDbAttribution.module.css */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+  text-align: center;
+}
+
+.root.rootCompact {
+  margin-top: 16px;
+}
+
+.root.rootFull {
+  margin-top: 16px;
+}
+
+.text {
+  margin: 0;
+  color: var(--rm-text-faint);
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  max-width: 420px;
+  font-family: inherit;
+}
+
+.text.textCompact {
+  font-size: 0.7rem;
+}
+
+.text.textFull {
+  font-size: 0.8rem;
+}
+
+.logo {
+  height: 16px;
+  width: auto;
+  opacity: 0.7;
+}
+
+.logo.logoFull {
+  height: 30px;
+}

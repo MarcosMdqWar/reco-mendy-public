@@ -1,0 +1,58 @@
+/* components/settings/BlocklistList.module.css */
+
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--rm-border);
+  font-size: 0.85rem;
+}
+
+.item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 6px 22px;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--rm-danger) 6.27%, transparent);
+  margin-bottom: 6px;
+  border: 1px solid color-mix(in srgb, #000000 56.47%, transparent);
+}
+
+.poster {
+  width: 40px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  filter: grayscale(0.6);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.poster:hover {
+  transform: scale(1.1);
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, #ffffff 39.61%, transparent);
+  font-weight: 600;
+}
+
+.unblockBtn {
+  background: none;
+  border: 1px solid var(--rm-border);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--rm-text-faint);
+  padding: 3px 10px;
+  font-family: inherit;
+  font-size: 0.7rem;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.unblockBtn:hover {
+  border-color: var(--rm-watched);
+  color: var(--rm-watched);
+}

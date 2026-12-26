@@ -1,0 +1,40 @@
+/* components/settings/ListSubtabBar.module.css */
+
+.bar {
+  display: flex;
+  background: var(--rm-surface);
+  border-radius: 12px;
+  padding: 6px;
+  margin-bottom: 12px;
+  border: 2px solid var(--rm-border-2);
+}
+
+.tab {
+  flex: 1;
+  padding: 5px 8px;
+  border: 2px solid color-mix(in srgb, #000000 18.82%, transparent);
+  border-radius: 8px;
+  margin: 0 4px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.33s;
+  background: color-mix(in srgb, #9aa3d1 6.27%, transparent);
+  color: #9aa3d1;
+  font-weight: normal;
+  scale: 1;
+  letter-spacing: 0.05em;
+}
+
+.tab:hover:not(.active) {
+  background: color-mix(in srgb, var(--rm-accent) 12.55%, transparent);
+  color: #ffffff;
+  border-color: var(--rm-surface);
+}
+
+.active {
+  background: var(--rm-accent);
+  color: #000000;
+  font-weight: bolder;
+  scale: 1.033;
+}

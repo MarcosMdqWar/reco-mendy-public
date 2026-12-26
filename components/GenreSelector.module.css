@@ -1,0 +1,214 @@
+/* components/GenreSelector.module.css */
+/* El color de acento entra como --accent desde el root del componente. */
+
+.root {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ── Tabs Género / Estado de ánimo ── */
+.tabs {
+  display: flex;
+  background: var(--background);
+  border-radius: 20px;
+  padding: 3px;
+  width: fit-content;
+  margin: 0 auto 16px;
+}
+
+.tab {
+  padding: 6px 18px;
+  border: none;
+  border-radius: 17px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  color: var(--rm-text-faint);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.tabActive {
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 700;
+}
+
+/* ── Textos guía ── */
+.hint {
+  text-align: center;
+  color: var(--rm-text-faint);
+  font-size: 0.75rem;
+  margin-bottom: 12px;
+  letter-spacing: 0.05em;
+}
+
+.hintAccent {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── Tab: Estado de ánimo ── */
+.moodList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.moodBtn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1.5px solid var(--rm-border);
+  background: var(--rm-surface);
+  color: var(--rm-text-dim);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.moodBtn:not(.moodBtnActive):hover {
+  border-color: color-mix(in srgb, var(--accent) 50.2%, transparent);
+  color: var(--rm-text-secondary);
+}
+
+.moodBtnActive {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12.55%, transparent);
+  color: var(--accent);
+}
+
+.moodEmoji {
+  font-size: 1.2rem;
+}
+
+.moodDesc {
+  font-size: 0.6rem;
+  color: var(--rm-text-faint);
+  font-weight: 400;
+}
+
+.selectedHint {
+  text-align: center;
+  color: var(--rm-text-faint);
+  font-size: 0.7rem;
+  margin-bottom: 8px;
+}
+
+.selectedList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.chip {
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--rm-border);
+  background: transparent;
+  color: var(--rm-text-faint);
+  font-family: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.chipActive {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14.51%, transparent);
+  color: var(--accent);
+}
+
+/* ── Tab: Por género ── */
+.genreList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.genreChip {
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--rm-border);
+  background: var(--rm-surface);
+  color: var(--rm-text-dim);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: none;
+}
+
+.genreChip:not(.genreChipActive):hover {
+  border-color: color-mix(in srgb, var(--accent) 37.65%, transparent);
+  color: var(--rm-text-secondary);
+}
+
+.genreChipActive {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14.51%, transparent);
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 25.1%, transparent);
+}
+
+/* ── Botones de acción ── */
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 16px;
+  align-items: center;
+}
+
+.clearBtn {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--rm-border);
+  background: none;
+  color: var(--rm-text-faint);
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.clearBtn:hover {
+  color: var(--rm-danger);
+  border-color: color-mix(in srgb, var(--rm-danger) 25.1%, transparent);
+}
+
+.confirmBtn {
+  padding: 8px 24px;
+  border-radius: 20px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--background);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 25.1%, transparent);
+}
+
+.confirmBtn:disabled {
+  cursor: not-allowed;
+  background: var(--rm-border-2);
+  color: var(--rm-text-faint);
+  box-shadow: none;
+}

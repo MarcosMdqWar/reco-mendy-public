@@ -1,0 +1,107 @@
+/* app/gym/page.module.css */
+
+.lockedWrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 8px;
+  text-align: center;
+}
+
+.title {
+  color: var(--rm-text-primary);
+  text-align: center;
+  margin-bottom: 5px;
+  margin-top: 20px;
+  letter-spacing: 0.05em;
+  line-height: 1.0;
+  font-size: 25px;
+}
+
+.titleAccent {
+  color: #d9e0a0;
+  font-weight: 700;
+  -webkit-text-stroke: 0.5px #000000;
+}
+
+.lockedCard {
+  margin: 40px auto;
+  max-width: 380px;
+  background: var(--rm-surface);
+  border: 1px solid var(--rm-border);
+  border-radius: 12px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.proBadge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  background: color-mix(in srgb, var(--rm-accent) 12.55%, transparent);
+  color: var(--rm-accent);
+  border: 1px solid color-mix(in srgb, var(--rm-accent) 25.1%, transparent);
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+
+.lockedTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: color-mix(in srgb, #ffffff 93.73%, transparent);
+  letter-spacing: 0.05em;
+}
+
+.lockedText {
+  font-size: 0.85rem;
+  color: var(--rm-text-primary);
+  line-height: 1.5;
+}
+
+.upgradeBtn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 2px solid var(--rm-border);
+  background: transparent;
+  color: var(--rm-text-dim);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.upgradeBtn:hover {
+  border-color: var(--rm-accent);
+  background: color-mix(in srgb, var(--rm-accent) 9.41%, transparent);
+  color: var(--rm-accent);
+}
+
+.backBtn {
+  left: 20px;
+  color: var(--rm-text-faint);
+  border: 2px solid var(--rm-border);
+  box-shadow: none;
+}
+
+.backBtn:hover {
+  color: #d9e0a0;
+  border-color: #d9e0a0;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--rm-accent) 33.33%, transparent);
+}
+
+.gymWrap {
+  margin: 10px auto;
+}
+
+.attribution {
+  text-align: center;
+  color: var(--rm-text-faint);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  margin-top: 15px;
+  margin-bottom: 25px;
+}

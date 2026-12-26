@@ -1,0 +1,28 @@
+/* Reveal de texto con gradiente. Lo dinámico (gradiente, peso y ancho fijo)
+   entra como custom properties; el resto es estático. */
+.root {
+  font-family: inherit;
+  font-weight: var(--dt-weight, bold);
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 100% 100%;
+  background-image: var(--dt-bg, none);
+}
+
+.lifted {
+  transform: translateY(-1px);
+}
+
+.multi {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: var(--dt-w, auto);
+}
+
+.wrapped {
+  display: inline;
+  white-space: normal;
+  line-height: 1.3;
+}

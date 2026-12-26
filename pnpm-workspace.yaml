@@ -1,0 +1,12 @@
+allowBuilds:
+  better-sqlite3: true
+  esbuild: true
+  msw: true
+  sharp: true
+  unrs-resolver: true
+permissions:
+  dotenv:
+    skills: true
+skills:
+  dirs:
+    - .claude/skills

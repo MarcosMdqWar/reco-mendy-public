@@ -1,0 +1,460 @@
+/* components/RecommendationsCarousel/RecommendationsCarousel.module.css */
+
+/* ── Contenedor ── */
+.root {
+  position: relative;
+  margin: 2px auto;
+  padding: 8px 0;
+  width: 100%;
+  max-width: 900px;
+  background-color: rgba(22, 26, 39, 0.6);
+  border: 2px solid #000000;
+  box-shadow: 0 0 8px 1.5px #000000;
+  border-radius: 30px;
+  box-sizing: border-box;
+  overflow:hidden;
+}
+
+/* ── Texto de ayuda ── */
+.helpText {
+  text-align: center;
+  color: color-mix(in srgb, #ffffff 43.92%, transparent);
+  font-size: 0.75rem;
+  margin: 2px 0;
+  letter-spacing: 0.04em;
+  font-style: italic;
+}
+
+/* ── Título ── */
+.titleRow {
+  margin: 4px;
+  text-align: center;
+}
+
+.titleText {
+  font-weight: bolder;
+  font-size: 1.5rem;
+  font-family: inherit;
+  color: var(--accent);
+  -webkit-text-stroke: 0.8px #00000070;
+  line-height: 1.1;
+}
+
+.titleTextPlot {
+  color: var(--plot-color);
+  -webkit-text-stroke: 0.8px #ffffff70;
+}
+
+.baseyear {
+  font-weight: normal;
+  color: var(--rm-text-muted);
+  font-size: 1.1rem;
+  margin: 0 4px;
+}
+
+/* ── Razón ── */
+.reason {
+  font-size: 0.9rem;
+  color: var(--rm-text-secondary);
+  margin: 2px;
+  text-align: center;
+  line-height: 1.4;
+  font-style: normal;
+}
+
+.reasonPlot {
+  font-style: italic;
+}
+
+.reasonLabel {
+  color: #ffffff;
+}
+
+.reasonTextPlot {
+  color: var(--plot-color);
+}
+
+/* ── Coverflow 3D ── */
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scene {
+  perspective: 700px;
+  width: 375px;
+  height: 320px;
+  perspective-origin: center;
+  -webkit-perspective-origin: center;
+  margin-bottom: 14px;
+  zoom: 1;
+  scale: 1;
+  position: relative;
+}
+
+.item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%) translateX(calc(var(--tx, 0) * 1px))
+    translateZ(calc(var(--tz, 0) * 1px)) rotateY(calc(var(--ry, 0) * 1deg))
+    scale(var(--scale, 1));
+  transition: transform 0.2s cubic-bezier(0.15, 0.16, 0.15, 0.94), opacity 0.4s ease;
+  opacity: var(--opacity, 1);
+  z-index: var(--z, 1);
+  transform-style: preserve-3d;
+}
+
+.itemActive {
+  -webkit-box-reflect: below -10px linear-gradient(transparent, transparent 66%, rgba(0, 0, 0, 0.38));
+}
+
+.itemActiveDetail {
+  cursor: zoom-in;
+}
+
+.itemActiveDefault {
+  cursor: default;
+}
+
+.itemInactive {
+  cursor: pointer;
+  -webkit-box-reflect: below 5px linear-gradient(transparent, transparent 35%, rgba(0, 0, 0, 0.12));
+}
+
+.bounceWrap {
+  animation: bounceOnTop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Poster ── */
+.posterWrap {
+  position: relative;
+  display: inline-block;
+}
+
+.heartWrap {
+  position: relative;
+  display: inline-block;
+}
+
+.heartIcon {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 1.15rem;
+  color: var(--rm-accent);
+  filter: drop-shadow(0 0 3px #000);
+  user-select: none;
+  pointer-events: none;
+  z-index: 5;
+  line-height: 1;
+}
+
+.noPoster {
+  width: 144px;
+  height: 216px;
+  border-radius: 8px;
+  border: 2px solid var(--rm-border);
+  background: var(--rm-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rm-text-faint);
+  font-size: 0.7rem;
+}
+
+/* ElectricBorder inyecta `borderRadius` inline (default 2) desde sus vars;
+   para replicar el override original del wrapper sin volver a un style inline
+   se usa !important (el canvas sigue dibujando con radio 2 como antes). */
+.electricPoster {
+  border-radius: 8px !important;
+  display: block;
+}
+
+.posterImg {
+  border-radius: 8px;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+
+.posterPlot {
+  border: 3px solid var(--profile-color);
+  box-shadow: 0 0 8px var(--profile-color);
+}
+
+.posterWatched {
+  border: 3px solid color-mix(in srgb, var(--rm-watched) 86.27%, transparent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--rm-watched) 86.27%, transparent);
+}
+
+.posterAccentActive {
+  border: 3px solid var(--accent);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--accent) 52.16%, transparent);
+}
+
+.posterAccentInactive {
+  border: 2px solid color-mix(in srgb, var(--accent) 50.2%, transparent);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--accent) 50.2%, transparent);
+}
+
+/* ── Overlay "Bloqueada" ── */
+.blockOverlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+  background: rgba(11, 13, 20, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  z-index: 10;
+}
+
+.blockLabel {
+  color: var(--rm-danger);
+  font-weight: 700;
+  font-size: 0.75rem;
+  margin: 0;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+.unblockBtn {
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 2px solid color-mix(in srgb, var(--rm-danger) 25.1%, transparent);
+  background: color-mix(in srgb, var(--rm-danger) 14.51%, transparent);
+  color: var(--rm-danger);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.unblockBtn:hover {
+  background: color-mix(in srgb, var(--rm-danger) 18.82%, transparent);
+}
+
+/* ── Navegación ── */
+.navRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 0;
+  z-index: 2;
+}
+
+.arrow {
+  border: 2px solid var(--rm-text-dim);
+  background-color: var(--background);
+  margin: 0 20px;
+  border-radius: 30%;
+  width: 30px;
+  height: 28px;
+  font-weight: bolder;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s;
+  color: var(--rm-text-dim);
+}
+
+.arrow:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: color-mix(in srgb, #ffffff 6.27%, transparent);
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 100%;
+  border: 2px solid #000000;
+  background: var(--rm-border);
+  cursor: pointer;
+  transition: background 0.4s ease;
+}
+
+.dotActive {
+  background: var(--accent);
+}
+
+.dotActivePlot {
+  background: var(--plot-color);
+}
+
+/* ── Info + acciones ── */
+.info {
+  margin: 2px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px;
+}
+
+.actions {
+  display: flex;
+  margin: 16px -8px 0 0;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.actionBase {
+  padding: 8px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* ♥ Wishlist */
+.wishlistBtn {
+  border-radius: 30px;
+  font-weight: 600;
+  background: var(--background);
+  border: 2px solid var(--rm-border);
+  color: var(--rm-text-faint);
+}
+
+.wishlistActive {
+  background: color-mix(in srgb, var(--accent) 12.55%, transparent);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.wishlistHover {
+  background: color-mix(in srgb, var(--accent) 31.37%, transparent);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ✓ Ya vista */
+.watchedBtn {
+  border-radius: 8px;
+  font-weight: 600;
+  background: var(--background);
+  border: 2px solid var(--rm-border);
+  color: var(--rm-text-faint);
+}
+
+.watchedActive {
+  background: color-mix(in srgb, var(--rm-watched) 12.55%, transparent);
+  border-color: var(--rm-watched);
+  color: var(--rm-watched);
+}
+
+.watchedHover {
+  background: color-mix(in srgb, var(--rm-watched) 31.37%, transparent);
+  border-color: var(--rm-watched);
+  color: var(--rm-watched);
+}
+
+/* ⊘ Bloquear */
+.blockBtn {
+  border-radius: 2px;
+  background: var(--background);
+  border: 2px solid var(--rm-border);
+  color: var(--rm-text-faint);
+}
+
+.blockBtnBlocked {
+  background-color: color-mix(in srgb, var(--rm-danger) 12.55%, transparent);
+  border-color: var(--rm-danger);
+  color: var(--rm-danger);
+}
+
+.blockBtn:not(.blockBtnBlocked):hover {
+  border-color: var(--rm-danger);
+  color: var(--rm-danger);
+  background-color: color-mix(in srgb, var(--rm-danger) 31.37%, transparent);
+}
+
+/* ── Puntuación ── */
+.ratingWrap {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.ratingLabel {
+  font-size: 0.7rem;
+  color: var(--rm-text-dim);
+  margin-bottom: 4px;
+}
+
+/* ── ¿Por qué? ── */
+.whyRow {
+  display: flex;
+  margin: 8px 0 0;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Doble clase: debe ganarle a `button.btn-ia` de globals.css (especificidad 0,1,1). */
+.whyBtn.whyBtn {
+  position: relative;
+  overflow: visible;
+  padding: 6px 18px;
+  font-weight: bolder;
+  color: color-mix(in srgb, #976bff 65.1%, transparent);
+  border: 2px solid color-mix(in srgb, #976bff 65.1%, transparent);
+}
+
+.whyBtn:hover {
+  color: #976bff;
+  border-color: #976bff;
+}
+
+.whyBtnDisabled {
+  opacity: 0.4;
+}
+
+.whyLabel {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Explicación ── */
+.explanation {
+  margin-top: 10px;
+  padding: 10px;
+  width: 100%;
+  max-width: 530px;
+  border-left: 3px solid var(--accent);
+  border-right: 3px solid var(--background);
+  color: var(--accent);
+  background-color: #201736ee;
+  line-height: 1.3;
+  text-align: justify;
+  font-size: 0.85rem;
+  min-height: 40px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-style: normal;
+  opacity: 1;
+  -webkit-text-stroke: 0.5px black;
+  filter: drop-shadow(0 2px 3px var(--background));
+}
+
+.explanationPlot {
+  border-left-color: var(--plot-color);
+  border-right-color: var(--rm-border);
+  color: var(--plot-color);
+}
+
+.explanationLoading {
+  font-weight: normal;
+  font-style: italic;
+  opacity: 0.65;
+  -webkit-text-stroke: none;
+}

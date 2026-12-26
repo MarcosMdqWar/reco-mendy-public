@@ -1,0 +1,101 @@
+/* components/AudioPreviewButton.module.css */
+
+.previewBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgba(142, 203, 160, 0.55);
+  background: rgba(12, 14, 18, 0.82);
+  color: #8ecba0;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.previewBtn:hover {
+  background: rgba(142, 203, 160, 0.16);
+}
+
+.previewBtnPlaying {
+  background: rgba(142, 203, 160, 0.9);
+  color: #0c0e12;
+  border-color: #8ecba0;
+}
+
+/* Icono flotante sobre la portada del carousel (se revela en hover). */
+.previewBtnIcon {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 4px, 4px);
+  transition: opacity 0.18s ease, transform 0.18s ease, background 0.15s ease;
+}
+
+.previewBtnIconVisible {
+  position: static;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateZ(4px);
+}
+
+.previewGlyph {
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+/* Botón ancho del modal. */
+.previewBtnFull {
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.previewText {
+  white-space: nowrap;
+}
+
+/* ── Grupo: botón + volumen ── */
+.previewGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── Control de volumen ── */
+.previewVolume {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.volumeLabel {
+  font-size: 0.72rem;
+  color: var(--rm-text-secondary);
+}
+
+.volumeSlider {
+  width: 110px;
+  height: 6px;
+  accent-color: #8ecba0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+
+.volumeSlider::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  background: #8ecba0;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}

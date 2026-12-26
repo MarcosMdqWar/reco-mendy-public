@@ -1,0 +1,26 @@
+/* components/DeezerAttribution.module.css */
+.root {
+  font-size: 0.8rem;
+  color: var(--rm-text-dim, #71717a);
+  text-align: center;
+  padding: 4px 0 2px 0;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+
+.root:hover {
+  opacity: 1;
+}
+
+.compact {
+  padding: 8px 0 16px 0;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.text {
+  letter-spacing: 0.025em;
+}

@@ -1,0 +1,50 @@
+/* components/IGDBAttribution.module.css */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 8px;
+  text-align: center;
+}
+
+.root.rootCompact {
+  margin-top: 0px;
+}
+
+.root.rootFull {
+  margin-top: 0px;
+}
+
+.text {
+  margin: 0;
+  color: var(--rm-text-faint);
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  max-width: 420px;
+  font-family: inherit;
+}
+
+.text.textCompact {
+  font-size: 0.7rem;
+}
+
+.text.textFull {
+  font-size: 0.8rem;
+}
+
+.link {
+  color: #5aa8e0;
+  text-decoration: none;
+}
+
+.logo {
+  height: 16px;
+  width: auto;
+  opacity: 0.66;
+}
+
+.logo.logoFull {
+  height: 30px;
+}

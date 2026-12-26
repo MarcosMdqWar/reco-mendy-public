@@ -1,0 +1,17 @@
+/* app/peliculas/page.module.css */
+
+/* ── Extra details (director) ── */
+.extraDetails {
+  font-size: 0.8rem;
+  color: var(--rm-text-dim);
+  margin: 6px 0 10px 0;
+}
+
+.extraDetailsLabel {
+  color: var(--rm-danger);
+}
+
+.extraDetailsValue {
+  color: var(--rm-text-secondary);
+  font-weight: 600;
+}

@@ -1,0 +1,722 @@
+/* components/MediaDetailModal/MediaDetailModal.module.css */
+
+/* ── Overlay + contenedor ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.modal {
+  background: var(--rm-surface);
+  border: 2px solid color-mix(in srgb, var(--accent) 31.37%, transparent);
+  border-radius: 20px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 85vh;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 31.37%, transparent);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Firefox no acepta clases para scrollbar; el CSS global cubre el resto */
+.scrollArea {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-gutter: auto;
+  scroll-padding: 20px;
+  scrollbar-color: color-mix(in srgb, var(--rm-accent) 43.92%, transparent) #0b0d14;
+}
+
+/* ── Header: poster + info principal ── */
+.header {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.poster {
+  width: 120px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--accent) 31.37%, transparent);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+  cursor: zoom-in;
+  transition: box-shadow 0.2s ease, border-color 0.4s ease;
+}
+
+.poster:hover {
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+  border-color: var(--accent);
+}
+
+.infoCol {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--accent);
+  -webkit-text-stroke: 0.6px #000;
+  line-height: 1.2;
+}
+
+.year {
+  margin: 0 0 8px;
+  color: #c3cadf;
+  font-size: 1.4rem;
+}
+
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+/* Sin borde: el original usaba `${accentColor}100`, un hex inválido que el
+   navegador descartaba. Se preserva el render efectivo (sin borde). */
+.genre {
+  font-size: 0.8rem;
+  font-weight: 400;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #c3cadf30;
+  color: #c3cadf;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.closeBtn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: none;
+  border: 2px solid var(--rm-border);
+  border-radius: 18px;
+  color: var(--rm-text-faint);
+  cursor: pointer;
+  padding: 2px 7px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  z-index: 10;
+}
+
+.closeBtn:hover {
+  color: var(--rm-danger);
+  border-color: var(--rm-danger);
+}
+
+/* ── Secciones ── */
+.section {
+  margin-bottom: 12px;
+}
+
+.sectionLg {
+  margin-bottom: 16px;
+}
+
+.sectionLabel {
+  margin: 0 0 6px;
+  font-size: 0.7rem;
+  color: var(--rm-text-faint);
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.sectionLabelWide {
+  margin: 0 0 8px;
+}
+
+.sectionLabelFlush {
+  margin: 0;
+}
+
+.overviewBlock {
+  margin-bottom: 8px;
+}
+
+.overviewText {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--rm-text-muted);
+  line-height: 1.6;
+  text-align: justify;
+}
+
+/* ── Slider de capturas ── */
+.galleryImage {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 25.1%, transparent);
+  cursor: default;
+}
+
+.galleryImageClickable {
+  cursor: pointer;
+}
+
+.galleryVideo {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 25.1%, transparent);
+  background: #000;
+}
+
+.galleryIframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.thumbs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-top: 8px;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.thumb {
+  flex-shrink: 0;
+  position: relative;
+  width: 72px;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid var(--rm-border);
+  opacity: 0.55;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.thumbActive {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+.thumb:hover {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbPlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 0.7rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+/* ── Keywords ── */
+.keywordsBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: #687192;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+
+.keywordsBtn:hover {
+  color: var(--accent);
+}
+
+.chevron {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.chevronOpen {
+  display: inline-block;
+  transition: transform 0.2s;
+  transform: rotate(90deg);
+}
+
+.keywordsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.keyword {
+  font-size: 0.66rem;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--rm-border-2);
+  color: #687192;
+  border: 1px dashed var(--rm-border);
+}
+
+/* ── Top episodios ── */
+.episodesLoading {
+  color: var(--rm-text-faint);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.episodesList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.episode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #0b0d14;
+  border: 1px solid var(--rm-border-2);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+
+.episodeBadge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--rm-accent);
+  background: #161a27;
+  border-radius: 8px;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+
+.episodeName {
+  flex: 1;
+  font-size: 0.8rem;
+  color: var(--rm-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.episodeRating {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--rm-accent);
+  flex-shrink: 0;
+}
+
+.episodesEmpty {
+  color: var(--rm-text-faint);
+  font-size: 0.8rem;
+}
+
+/* ── Más información / links ── */
+.linksRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Pill neutro con fondo clarito — combina con la app sin llamar la atención. */
+.infoLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border: 1px solid var(--rm-border);
+  background: #161a27;
+  color: var(--rm-text-faint);
+  transition: all 0.2s;
+}
+
+.infoLink:hover {
+  background: var(--rm-border-2);
+  border-color: color-mix(in srgb, var(--rm-accent) 33.3%, transparent);
+  color: var(--rm-accent);
+}
+
+.infoLinkSpaced {
+  margin-top: 8px;
+}
+
+.infoIcon {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.trailerBtn {
+  cursor: pointer;
+}
+
+.trailerBtnOpen {
+  background: var(--rm-border-2);
+  border-color: color-mix(in srgb, var(--rm-accent) 33.3%, transparent);
+  color: var(--rm-accent);
+}
+
+/* Placeholder mientras cargan IMDb/RT/Trailer — reserva el espacio
+   para que no salte el layout ni la scrollbar del modal. */
+.placeholder {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--rm-border);
+  background: var(--rm-surface);
+  color: var(--rm-border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  user-select: none;
+}
+
+.trailerEmbed {
+  margin-top: 10px;
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 25.1%, transparent);
+}
+
+.trailerIframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ── ¿Dónde ver? ── */
+.providersHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+/* Sin borde: el original usaba `${accentColor}100`, un hex inválido que el
+   navegador descartaba. Se preserva el render efectivo (sin borde). */
+.countryPill {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #c3cadf;
+  background: #c3cadf30;
+  border-radius: 20px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.providerNote {
+  font-size: 0.75rem;
+  color: #636a88;
+  margin: 0;
+}
+
+.justWatchLink {
+  color: #636a88;
+  text-decoration: underline;
+}
+
+.providerGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.providerGroupLabel {
+  font-size: 0.6rem;
+  color: var(--rm-text-faint);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.providerItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.providerCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 40px;
+}
+
+.providerLogo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #161a27;
+  border: 2px solid var(--rm-border);
+}
+
+.providerName {
+  font-size: 0.6rem;
+  color: #636a88;
+  text-align: center;
+  line-height: 1.2;
+  max-width: 40px;
+}
+
+.providerCredit {
+  font-size: 0.55rem;
+  color: #3a3f55;
+  margin-top: 8px;
+}
+
+/* ── Barra de acciones fija ── */
+.actionBar {
+  flex-shrink: 0;
+  margin-top: 10px;
+  padding-top: 10px;
+  background: var(--rm-surface);
+  border-top: 1px solid var(--rm-border-2);
+  box-shadow: 0 -6px 12px rgba(0, 0, 0, 0.35);
+}
+
+.actionRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ratingBlock {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.ratingLabel {
+  font-size: 0.7rem;
+  color: var(--rm-text-dim);
+  margin-bottom: 4px;
+}
+
+/* ── Modal de poster ampliado ── */
+.posterOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.posterZoom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.zoomedPoster {
+  max-width: min(75vw, 440px);
+  max-height: 78vh;
+  border-radius: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 56.47%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 43.92%, transparent);
+  object-fit: contain;
+}
+
+.zoomClose {
+  background: var(--rm-overlay);
+  border: 2px solid var(--rm-border);
+  border-radius: 20px;
+  color: var(--rm-text-faint);
+  cursor: pointer;
+  padding: 8px 24px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transition: all 0.2s;
+}
+
+.zoomClose:hover {
+  color: var(--rm-danger);
+  border-color: var(--rm-danger);
+}
+
+/* ── Sub-componentes ── */
+.metaTag {
+  font-size: 0.7rem;
+  color: var(--rm-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.metaIcon {
+  color: color-mix(in srgb, var(--rm-accent) 53.33%, transparent);
+}
+
+.detailRow {
+  margin-bottom: 10px;
+}
+
+.detailLabel {
+  font-size: 0.7rem;
+  color: var(--rm-text-faint);
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.detailValue {
+  font-size: 0.85rem;
+  color: var(--rm-text-secondary);
+}
+
+.actionBtn {
+  padding: 9px 8px;
+  border-radius: var(--btn-radius, 8px);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  transition: all 0.2s;
+  background: #0b0d14;
+  border: 2px solid var(--rm-border);
+  color: var(--rm-text-faint);
+}
+
+.actionBtn:hover:not(.actionBtnActive) {
+  border-color: var(--btn-active);
+  color: var(--btn-active);
+  background: color-mix(in srgb, var(--btn-active) 31.37%, transparent);
+}
+
+.actionBtnActive {
+  background: color-mix(in srgb, var(--btn-active) 12.55%, transparent);
+  border-color: var(--btn-active);
+  color: var(--btn-active);
+}
+
+/* ── Música: acciones y tracklist ── */
+.musicActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 6px 0;
+}
+
+.musicLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: rgba(12, 14, 18, 0.6);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.musicLink:hover {
+  background: rgba(142, 203, 160, 0.14);
+  transform: translateY(-1px);
+}
+
+.tracklist {
+  margin-top: 16px;
+}
+
+.tracklistItems {
+  list-style: none;
+  margin: 8px 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.trackRow {
+  display: grid;
+  grid-template-columns: 2.5ch 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.82rem;
+}
+
+.trackRow:hover {
+  background: rgba(142, 203, 160, 0.09);
+}
+
+.trackNumber {
+  color: var(--rm-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.trackTitle {
+  color: var(--rm-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trackDuration {
+  color: var(--rm-text-dim);
+  font-variant-numeric: tabular-nums;
+}

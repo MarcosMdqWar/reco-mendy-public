@@ -1,0 +1,10 @@
+/* app/series/page.module.css */
+
+/* ── Extra details (temporadas, plataforma, creadores) ── */
+.extraDetailsRow {
+  color: var(--rm-text-secondary);
+}
+
+.extraDetailsLabel {
+  color: #c8a0e0;
+}

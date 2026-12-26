@@ -1,0 +1,158 @@
+/* app/credits/page.module.css */
+
+.root {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Glow de fondo: gradiente estático + pulso de opacidad + giro lento.
+   Antes se animaba `background` sobre un blur(60px) de pantalla completa, lo
+   que obligaba a re-rasterizar el blur en cada frame (carísimo en móvil).
+   Ahora el gradiente queda fijo y el blur se rasteriza una sola vez; el
+   compositor solo anima `opacity` y `transform: rotate()`, que son baratos
+   (no invalidan el blur). */
+.bg::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(circle at 25% 25%, #f7e3ba 0%, transparent 55%),
+    radial-gradient(circle at 78% 45%, #5aa8e0 0%, transparent 55%),
+    radial-gradient(circle at 45% 85%, #e05a5a 0%, transparent 60%);
+  filter: blur(60px);
+  opacity: 0.18;
+  animation:
+    bgGlowPulse 9s ease-in-out infinite,
+    bgGlowSpin 60s linear infinite;
+  transform-origin: center;
+  will-change: opacity, transform;
+}
+
+@keyframes bgGlowPulse {
+  0%,
+  100% {
+    opacity: 0.14;
+  }
+
+  50% {
+    opacity: 0.26;
+  }
+}
+
+@keyframes bgGlowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  /* Cambiado de center a flex-start */
+  position: relative;
+  z-index: 1;
+  margin-top: 35px;
+}
+
+
+.logoHero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.logoStage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoStage :global(.liquid-glass-logo) {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.title {
+  font-family: monospace;
+  margin-top: 0px;
+  margin-bottom: 15px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-inline: 12px;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  color: #ffffff;
+  vertical-align: bottom; 
+  text-align: center;
+  line-height: 1.2;
+  z-index: 99;
+  background: rgba(0, 0, 0, 0.15);
+
+  /* El efecto de desenfoque que da la sensación de vidrio esmerilado */
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+
+  /* Un borde fino y semi-transparente para simular el canto del cristal */
+  border: 1.5px solid rgba(0, 0, 0, 0.09);
+
+  /* Sombra suave para darle profundidad y separarlo del fondo */
+  box-shadow: 1px 4px 4px 0 rgba(0, 0, 0, 0.5);
+
+  /* Esquinas redondeadas para un look más moderno (opcional) */
+  border-radius: 16px;
+}
+
+.titleAccent {
+  font-family: monospace;
+  font-weight: 900;
+  display: inline-block;
+  transform: translateY(-1.45px);
+  margin: 0 9px 0 9px;
+  vertical-align: bottom; 
+  text-align: center;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  line-height: 1.2;
+  z-index: 98;
+}
+
+.backBtn {
+  left: 20px;
+  color: var(--rm-text-faint);
+  border: 2px solid var(--rm-border);
+}
+
+.backBtn:hover {
+  color: var(--rm-accent);
+  border-color: var(--rm-accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--rm-accent) 33.33%, transparent);
+}
+
+/* En móvil el backdrop-filter re-muestrea el fondo animado en cada frame.
+   Un fondo semitransparente da el mismo efecto de vidrio sin ese costo. */
+@media (max-width: 768px) {
+  .title {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(0, 0, 0, 0.45);
+  }
+}

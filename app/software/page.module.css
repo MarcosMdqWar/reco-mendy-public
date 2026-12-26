@@ -1,0 +1,293 @@
+/* app/software/page.module.css */
+
+/* ── Encabezado ── */
+.headerTitle {
+  color: var(--rm-text-primary);
+  text-align: center;
+  margin-bottom: 20px;
+  margin-top: 20px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  font-size: 25px;
+}
+
+.headerAccent {
+  color: #5aa8e0;
+  font-weight: 700;
+  -webkit-text-stroke: 0.2px #ffffff;
+}
+
+/* ── Píldora de usuario (colores de tier via --tier-main / --tier-glow) ── */
+.userPill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--rm-overlay);
+  border: 2px solid var(--rm-border-2);
+  border-radius: 30px;
+  padding: 6px 16px 6px 12px;
+  margin: 0 auto 20px auto;
+  width: fit-content;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid color-mix(in srgb, var(--tier-main) 50.2%, transparent);
+  background: var(--rm-border-2);
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tier-main);
+}
+
+.userName {
+  font-size: 0.85rem;
+  color: var(--rm-text-secondary);
+  font-weight: 500;
+}
+
+.roleBadge {
+  font-size: 0.5rem;
+  font-weight: normal;
+  padding: 2px 7px;
+  border-radius: 20px;
+  color: var(--tier-main);
+  background: var(--tier-glow);
+  border: 1.5px solid color-mix(in srgb, var(--tier-main) 50.2%, transparent);
+  letter-spacing: 0.15em;
+}
+
+/* ── Formulario ── */
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.formTitle {
+  font-size: 22px;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  line-height: 1.4;
+  gap: 0;
+}
+
+.formTitleLine {
+  margin: 0;
+  font-family: inherit;
+  filter: drop-shadow(0px 0px 1.5px #976bff);
+}
+
+.titleRevealWrap {
+  font-weight: bolder;
+  font-family: inherit;
+  font-size: 22px;
+  display: flex;
+  height: auto;
+  width: auto;
+  margin: 1px auto 1px auto;
+  filter: drop-shadow(0px 0px 1.5px #976bff);
+}
+
+/* Comparte la clase global .textarea; el borde de globals.css lleva !important
+   y por eso gana sobre el `border` local, igual que antes con el inline. */
+.promptInput {
+  color: #ffffff;
+  -webkit-text-stroke: 0.15px #000000;
+  outline: none;
+  text-align: left;
+  padding: 20px;
+  resize: none;
+  width: 100%;
+  height: 150px;
+  max-height: 300px;
+  max-width: 500px;
+  border-radius: 30px;
+  border: 3px solid #000000;
+  transition: all 0.5s ease;
+}
+
+/* El inline original (0.5s) le ganaba también a `textarea:hover/:focus` de
+   globals.css; se replica con mayor especificidad para conservar el timing. */
+.promptInput:hover,
+.promptInput:focus {
+  transition: all 0.5s ease;
+}
+
+.charCount {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  font-size: 0.7rem;
+  color: var(--rm-text-faint);
+  pointer-events: none;
+}
+
+.charCountLow {
+  color: #ff4d4f;
+}
+
+.error {
+  color: #ff4d4f;
+  font-weight: bolder;
+  font-size: 0.95rem;
+  -webkit-text-stroke: 0.5px #000000;
+  margin-top: 8px;
+  font-family: inherit;
+}
+
+/* ── Selector de modelo (solo PRO) ── */
+.modelRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  margin-bottom: 4px;
+}
+
+.modelLabel {
+  color: var(--rm-text-dim);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.modelBtn {
+  padding: 4px 14px;
+  border-radius: 20px;
+  border: 2px solid var(--rm-border);
+  background: transparent;
+  color: var(--rm-text-dim);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.05em;
+}
+
+.modelBtnPhiActive {
+  border-color: #f1f1f1;
+  background: color-mix(in srgb, #f1f1f1 8.24%, transparent);
+  color: #f1f1f1;
+}
+
+.modelBtnQwenActive {
+  border-color: #976bff;
+  background: color-mix(in srgb, #976bff 8.24%, transparent);
+  color: #976bff;
+}
+
+/* ── Botón principal ──
+   Doble clase: debe ganarle a `button.btn-ia` de globals.css (especificidad 0,1,1). */
+.submitBtn.submitBtn {
+  position: relative;
+  margin-top: 30px;
+  padding: 6px 12px;
+  color: color-mix(in srgb, #976bff 65.1%, transparent);
+  border: 2px solid color-mix(in srgb, #976bff 65.1%, transparent);
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+}
+
+/* También fija el transition: `button.btn-ia:hover` (0,2,1) lo pisaría. */
+.submitBtn.submitBtn:hover {
+  color: #976bff;
+  border-color: #976bff;
+  transition: all 0.3s ease;
+}
+
+.submitLabel {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Respuesta ── */
+.responseTitle {
+  color: #5aa8e0;
+  text-align: left;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 20px;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  font-size: 20px;
+  display: grid;
+  justify-content: left;
+  width: 80%;
+  gap: 0;
+}
+
+.responseBody {
+  color: var(--rm-text-primary);
+  text-align: justify;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 80px;
+  margin-top: 20px;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  font-size: 15px;
+  width: 80%;
+  white-space: pre-wrap;
+}
+
+.streamCursor {
+  border-right: 1px solid #976bff;
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    border-color: #976bff;
+  }
+
+  50% {
+    border-color: transparent;
+  }
+}
+
+/* ── Botón volver (comparte la clase global .btn-nav) ── */
+.navBtn {
+  left: 20px;
+  color: var(--rm-text-faint);
+  border: 2px solid var(--rm-border);
+  box-shadow: none;
+}
+
+.navBtn:hover {
+  color: var(--rm-accent);
+  border-color: var(--rm-accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--rm-accent) 33.3%, transparent);
+}

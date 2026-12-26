@@ -1,0 +1,73 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# agents
+/.atl/
+# scratch local de agentes (contenido ignorado; se conserva la carpeta)
+/.tmp/*
+!/.tmp/.gitkeep
+
+# SDD planning artifacts (openspec)
+/openspec/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# backup files
+*.bak
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+.env.local
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# vector store (SQLite-vec): solo se versiona el índice de software
+/data/*
+!/data/software-vectors.db
+
+# PocketBase
+# pb_data/ guarda la base y el storage: nunca se versiona.
+# pb_migrations/ SÍ se versiona: contiene las reglas de acceso (authz) y debe
+# poder revisarse y reproducirse en cualquier entorno.
+pb_data/
+pocketbase.exe
+
+# binario local del túnel (33 MB, se descarga aparte)
+ngrok.exe
+
+# binarios de diseño y comprimidos
+*.rar
+*.psd

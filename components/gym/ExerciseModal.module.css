@@ -1,0 +1,229 @@
+/* components/gym/ExerciseModal.module.css */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.modal {
+  background: var(--rm-surface);
+  border: 2px solid color-mix(in srgb, #d9e0a0 31.37%, transparent);
+  border-radius: 20px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 85vh;
+  box-shadow: 0 0 8px color-mix(in srgb, #d9e0a0 31.37%, transparent);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.scrollArea {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--rm-accent) 43.92%, transparent) #0b0d14;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #d9e0a0;
+  line-height: 1.2;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.closeBtn {
+  background: none;
+  border: 1px solid var(--rm-border);
+  border-radius: 8px;
+  color: var(--rm-text-faint);
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.closeBtn:hover {
+  color: var(--rm-danger);
+  border-color: var(--rm-danger);
+}
+
+.replaceBtn {
+  background: none;
+  border: 1px solid var(--rm-border);
+  border-radius: 8px;
+  color: var(--rm-text-faint);
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.replaceBtn:hover:not(:disabled) {
+  color: #d9e0a0;
+  border-color: #d9e0a0;
+}
+
+.replaceBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Override del margen del spinner global (app/globals.css); doble clase para
+   ganarle sin !important. */
+.gifSpinner.gifSpinner {
+  margin: 8px 0 16px;
+}
+
+.spinnerText {
+  color: var(--rm-text-dim);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.gif {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto 16px;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #d9e0a0 25.1%, transparent);
+  background: #000;
+}
+
+.staticImages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 auto 16px;
+  max-width: 360px;
+}
+
+.staticImg {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #d9e0a0 25.1%, transparent);
+  background: #000;
+}
+
+.sectionRow {
+  margin-bottom: 12px;
+}
+
+.setsBadge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #d9e0a0;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 2px solid color-mix(in srgb, #d9e0a0 31.37%, transparent);
+  background: color-mix(in srgb, #d9e0a0 7.06%, transparent);
+  display: inline-block;
+}
+
+.muscles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.muscle {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: color-mix(in srgb, #c3cadf 9.41%, transparent);
+  border: 1px solid var(--rm-border);
+  color: var(--rm-text-primary);
+}
+
+.metaLabel {
+  font-size: 0.7rem;
+  color: var(--rm-text-faint);
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.metaValue {
+  font-size: 0.85rem;
+  color: var(--rm-text-secondary);
+}
+
+.instructionsTitle {
+  margin: 0 0 6px;
+  font-size: 0.7rem;
+  color: var(--rm-text-faint);
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.instructionsList {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.instructionStep {
+  font-size: 0.82rem;
+  color: var(--rm-text-muted);
+  line-height: 1.5;
+}
+
+.footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rm-border);
+  display: flex;
+  justify-content: center;
+}
+
+.blockBtn {
+  width: min(200px, 100%);
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 2px solid var(--rm-border);
+  background: transparent;
+  color: var(--rm-text-dim);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.blockBtn:hover,
+.blockBtn[data-blocked="true"] {
+  border-color: #ff4d4f;
+  background: color-mix(in srgb, #ff4d4f 9.41%, transparent);
+  color: #ff7a7a;
+}
