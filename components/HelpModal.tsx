@@ -74,7 +74,7 @@ const HELP_SLIDES: {
   beam?: boolean;
 }[] = [
   {
-    image: "/screenshots/1.png",
+    image: "/screenshots/categorias_v0.8.5.png",
     text: "Elija una categoría de la cual quiere recibir una recomendación.",
     subtext: "Recuerde que debe pertenecer a un nivel de suscripción especifico para ingresar a cada uno.",
   },
