@@ -8,6 +8,8 @@ Reco•Mendy es un sistema web de recomendación multi-género con explicaciones
 
 Esta guía explica cómo instalarlo y probarlo de punta a punta.
 
+**Demo en video:** [youtu.be/WG7M205goEI](https://youtu.be/WG7M205goEI)
+
 ---
 
 ## 1. Requisitos previos
@@ -231,12 +233,64 @@ next.config.ts                 Proxy /pb → PocketBase y orígenes de desarroll
 
 ## 9. Capturas
 
+Video demo completo en YouTube: [youtu.be/WG7M205goEI](https://youtu.be/WG7M205goEI)
+
 <p align="center">
-  <img src="public/screenshots/categorias_v0.8.5.png" width="720" alt="Categorías de Reco-Mendy">
+  <a href="https://youtu.be/WG7M205goEI">
+    <img src="https://i.ytimg.com/vi/WG7M205goEI/hqdefault.jpg" width="720" alt="Video demo de Reco-Mendy en YouTube">
+  </a>
 </p>
 
 <p align="center">
-  <img src="public/screenshots/listas_ej.png" width="720" alt="Listas del usuario">
+  <img src="public/screenshots/1.png" width="720" alt="Inicio de Reco-Mendy con las categorías disponibles">
+</p>
+
+<p align="center">
+  <img src="public/screenshots/1_2.png" width="320" alt="Inicio de Reco-Mendy en vista móvil">
+</p>
+
+<p align="center">
+  <img src="public/screenshots/2.png" width="720" alt="Buscador de películas por título">
+</p>
+
+<p align="center">
+  <img src="public/screenshots/3.png" width="720" alt="Resultado de búsqueda de película con botón Ver similares">
+</p>
+
+<p align="center">
+  <img src="public/screenshots/4.png" width="340" alt="Detalle de película con sinopsis, reparto, capturas y dónde verla">
+</p>
+
+<p align="center">
+  <img src="public/screenshots/5.png" width="720" alt="Carrusel de recomendaciones de películas con motivo y similitud">
+</p>
+
+<p align="center">
+  <img src="public/screenshots/5_2.png" width="720" alt="Explicación generada por el LLM sobre por qué se recomendó una película">
+</p>
+
+<p align="center">
+  <img src="public/screenshots/6.png" width="300" alt="Recomendación cruzada exclusiva PRO de serie similar">
+</p>
+
+<p align="center">
+  <img src="public/screenshots/7.png" width="720" alt="Búsqueda de Star Wars con recomendaciones y serie similar">
+</p>
+
+<p align="center">
+  <img src="public/screenshots/8.png" width="720" alt="Perfil de usuario y suscripción">
+</p>
+
+<p align="center">
+  <img src="public/screenshots/9.png" width="720" alt="Estadísticas de juegos ya jugados y géneros más vistos">
+</p>
+
+<p align="center">
+  <img src="public/screenshots/9_2.png" width="720" alt="Listas del usuario con productos puntuados">
+</p>
+
+<p align="center">
+  <img src="public/screenshots/10.png" width="720" alt="Recomendador de software con respuesta generada por el LLM">
 </p>
 
 ---

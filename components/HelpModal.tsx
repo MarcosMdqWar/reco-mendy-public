@@ -74,12 +74,12 @@ const HELP_SLIDES: {
   beam?: boolean;
 }[] = [
   {
-    image: "/screenshots/categorias_v0.8.5.png",
+    image: "/screenshots/1.png",
     text: "Elija una categoría de la cual quiere recibir una recomendación.",
     subtext: "Recuerde que debe pertenecer a un nivel de suscripción especifico para ingresar a cada uno.",
   },
   {
-    image: "/screenshots/listas_ej.png",
+    image: "/screenshots/9_2.png",
     text: "Gestione sus listas. Bloqueé, Guarde o Puntúe productos recomemendados",
     subtext: "Organice sus listas y vea sus estadísticas para cada categoría.",
   },
